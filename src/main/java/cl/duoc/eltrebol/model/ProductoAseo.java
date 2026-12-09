@@ -8,8 +8,8 @@ public class ProductoAseo extends Producto implements IVendible{
     public ProductoAseo(String codigo, String nombre, int costoBase, int cantidad, String estado, String tipo, String formato ){
 
         super (codigo, nombre, costoBase, cantidad, estado);
-        this.tipo = tipo;
-        this.formato = formato;
+        this.tipo = (tipo);
+        this.formato = (formato);
     }
 
     public String getTipo() {
@@ -17,7 +17,15 @@ public class ProductoAseo extends Producto implements IVendible{
     }
 
     public void setTipo(String tipo) {
-        this.tipo = tipo;
+        if (!"Detergente".equals(tipo)
+            &&!"Cloro".equals(tipo)
+            &&!"Lavaloza".equals(tipo)
+            &&!"Desinfectante".equals(tipo)
+            &&!"Accesorios".equals(tipo)){
+            throw new IllegalArgumentException("El tipo de producto de aseo no es valido");
+        }
+        this.tipo=tipo;
+
     }
 
     public String getFormato() {
@@ -25,7 +33,13 @@ public class ProductoAseo extends Producto implements IVendible{
     }
 
     public void setFormato(String formato) {
-        this.formato = formato;
+        if(!"Liquido".equals(formato)
+            &&!"Polvo".equals(formato)
+            &&!"Barra".equals(formato)
+            &&!"Aerosol".equals(formato)){
+            throw new IllegalArgumentException("El formato del producto no es valido");
+        }
+        this.formato=formato;
     }
 
     @Override
