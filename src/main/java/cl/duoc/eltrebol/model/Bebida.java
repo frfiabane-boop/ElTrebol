@@ -17,7 +17,13 @@ public class Bebida extends Producto implements IVendible {
     }
 
     public void setContenidoNeto(int contenidoNeto) {
-        this.contenidoNeto = contenidoNeto;
+        if(contenidoNeto!=500
+            &&contenidoNeto!=1500
+            &&contenidoNeto!=2000
+            &&contenidoNeto!=3000){
+            throw new IllegalArgumentException("El contenido neto no es valido");
+        }
+            this.contenidoNeto=contenidoNeto;
     }
 
     public String getSabor() {
@@ -25,7 +31,13 @@ public class Bebida extends Producto implements IVendible {
     }
 
     public void setSabor(String sabor) {
-        this.sabor = sabor;
+        if (!"Cola".equals(sabor)
+            &&!"Piña".equals(sabor)
+            &&!"Limon".equals(sabor)
+            &&!"Papaya".equals(sabor)){
+            throw new IllegalArgumentException("El sabor de la bebida no es valido");
+        }
+        this.sabor=sabor;
     }
 
     @Override
