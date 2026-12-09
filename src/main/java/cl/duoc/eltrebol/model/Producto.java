@@ -9,11 +9,11 @@ public abstract class  Producto {
     private String estado;
 
     public Producto(String codigo,String nombre,int costoBase, int cantidad,String estado){
-        this.codigo=codigo;
-        this.nombre=nombre;
-        this.costoBase=costoBase;
-        this.cantidad=cantidad;
-        this.estado=estado;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setCostoBase(costoBase);
+        setCantidad(cantidad);
+        setEstado(estado);
     }
 
     public String getCodigo() {
@@ -21,7 +21,11 @@ public abstract class  Producto {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if(codigo==null||!codigo.matches("[A-Z]{3}[0-9]{3}")){
+            throw new IllegalArgumentException(
+                    "El codigo debe tener 3 letras Mayusculas y 3 numeros");
+        }
+        this.codigo=codigo;
     }
 
     public String getNombre() {
@@ -29,7 +33,11 @@ public abstract class  Producto {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if(nombre==null||nombre.isBlank()){
+            throw new IllegalArgumentException(
+                    "El nombre no puede estar vacio");
+        }
+        this.nombre=nombre;
     }
 
     public int getCostoBase() {
@@ -37,7 +45,10 @@ public abstract class  Producto {
     }
 
     public void setCostoBase(int costoBase) {
-        this.costoBase = costoBase;
+        if(costoBase<100||costoBase>50000){
+            throw new IllegalArgumentException("El costo base debe estar entre 100 y 50000");
+        }
+        this.costoBase=costoBase;
     }
 
     public int getCantidad() {
@@ -45,7 +56,10 @@ public abstract class  Producto {
     }
 
     public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
+        if(cantidad<1||cantidad>100){
+            throw new IllegalArgumentException("La cantidad debe estar entre 1 y 100");
+        }
+        this.cantidad=cantidad;
     }
 
     public String getEstado() {
@@ -53,7 +67,12 @@ public abstract class  Producto {
     }
 
     public void setEstado(String estado) {
-        this.estado = estado;
+        if(!"En caja".equals(estado)
+            &&!"Pagado".equals(estado)
+            &&!"Retirado".equals(estado)){
+            throw new IllegalArgumentException("El estado del producto no es valido");
+        }
+        this.estado=estado;
     }
 
 
