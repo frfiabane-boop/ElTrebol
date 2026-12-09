@@ -1,6 +1,6 @@
 package cl.duoc.eltrebol.model;
 
-public class Bebida  extends  Producto implements IVendible {
+public class Bebida extends Producto implements IVendible {
     private int contenidoNeto;
     private String sabor;
 
@@ -26,6 +26,11 @@ public class Bebida  extends  Producto implements IVendible {
 
     public void setSabor(String sabor) {
         this.sabor = sabor;
+    }
+
+    @Override
+    public boolean aplicaDescuentoMayorista() {
+        return getCantidad()>=6;
     }
 
     @Override
