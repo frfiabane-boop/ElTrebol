@@ -7,14 +7,21 @@ import cl.duoc.eltrebol.repository.ProductoRepository;
 import cl.duoc.eltrebol.dao.PersistenciaException;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
+
+import java.io.IOException;
 
 public class MainController {
+
     @FXML
     private ComboBox<Cliente> cmbCliente;
 
@@ -47,6 +54,7 @@ public class MainController {
 
     private final ObservableList<Producto> productos =
             FXCollections.observableArrayList();
+
     @FXML
     public void initialize() {
 
@@ -95,6 +103,7 @@ public class MainController {
         cargarClientes();
         cargarProductos();
     }
+
     private void cargarClientes() {
 
         try {
@@ -144,9 +153,52 @@ public class MainController {
 
     @FXML
     private void limpiarFiltros() {
+
         cmbCliente.getSelectionModel().clearSelection();
         txtBuscar.clear();
         cargarProductos();
+    }
+
+    @FXML
+    private void agregarProducto() {
+
+        Cliente cliente = cmbCliente.getValue();
+
+        if (cliente == null) {
+            mostrarError("Debe seleccionar un cliente");
+            return;
+        }
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/cl/duoc/eltrebol/producto-view.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
+            ProductoController controller = loader.getController();
+
+            controller.setCliente(cliente);
+
+            Stage ventana = new Stage();
+
+            ventana.setTitle("Registro de producto");
+            ventana.setScene(scene);
+
+            ventana.initOwner(tablaProductos.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ventana.showAndWait();
+
+            cargarProductos();
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            mostrarError("Error al abrir el formulario: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -161,6 +213,7 @@ public class MainController {
         }
 
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+
         confirmacion.setTitle("Eliminar producto");
         confirmacion.setHeaderText(null);
         confirmacion.setContentText(
@@ -182,10 +235,10 @@ public class MainController {
     private void mostrarError(String mensaje) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);
+
         alerta.setTitle("Error");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
 }
-
