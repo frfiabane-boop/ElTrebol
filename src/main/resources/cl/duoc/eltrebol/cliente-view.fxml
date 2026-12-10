@@ -9,14 +9,20 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.eltrebol.controller.ClienteController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.eltrebol.controller.ClienteController">
    <children>
       <VBox prefHeight="550.0" prefWidth="750.0" spacing="10.0">
          <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </padding>
          <children>
+            <Label text="Gestion de clientes" textFill="#245c36">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
             <Label text="RUT" />
             <TextField fx:id="txtRut" promptText="12345678-5" />
             <Label text="Nombre Completo" />
@@ -44,6 +50,5 @@
             </HBox>
          </children>
       </VBox>
-      <Label text="Gestion de clientes" />
    </children>
 </AnchorPane>

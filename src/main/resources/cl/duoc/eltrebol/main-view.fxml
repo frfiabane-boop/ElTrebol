@@ -9,15 +9,22 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.eltrebol.controller.MainController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" spacing="15.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.eltrebol.controller.MainController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
    <children>
-      <Label text="EL TREBOL" />
-      <Label text="Sistema de gestión de pedidos" />
-      <HBox prefHeight="100.0" prefWidth="200.0">
+      <Label text="EL TREBOL" textFill="#245c36">
+         <font>
+            <Font name="System Bold" size="28.0" />
+         </font></Label>
+      <Label text="Sistema de gestión de pedidos" textFill="#555555">
+         <font>
+            <Font size="16.0" />
+         </font></Label>
+      <HBox prefHeight="40.0" prefWidth="200.0" spacing="10.0">
          <children>
             <Label text="Cliente:" />
             <ComboBox fx:id="cmbCliente" prefWidth="150.0" />
@@ -36,7 +43,7 @@
             <TableColumn fx:id="colTotal" minWidth="0.0" prefWidth="183.0" text="Total" />
         </columns>
       </TableView>
-      <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+      <HBox prefHeight="40.0" prefWidth="200.0" spacing="30.0">
          <children>
             <Button mnemonicParsing="false" onAction="#agregarProducto" text="Agregar producto" />
             <Button mnemonicParsing="false" onAction="#actualizarProducto" text="Actualizar producto" />
@@ -47,8 +54,14 @@
       </HBox>
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
          <children>
-            <Label fx:id="lblCantidadProductos" text="Cantidad de productos: 0" />
-            <Label fx:id="lblTotalProductos" text="Total: $0" />
+            <Label fx:id="lblCantidadProductos" text="Cantidad de productos: 0" textFill="#245c36">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font></Label>
+            <Label fx:id="lblTotalProductos" text="Total: $0" textFill="#245c36">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font></Label>
          </children>
       </HBox>
    </children>
