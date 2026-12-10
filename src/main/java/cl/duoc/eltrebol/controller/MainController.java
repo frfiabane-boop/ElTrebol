@@ -66,8 +66,29 @@ public class MainController {
     private final ObservableList<Producto> productos =
             FXCollections.observableArrayList();
 
+
     @FXML
     public void initialize() {
+        tablaProductos.setRowFactory(tabla -> new TableRow<Producto>() {
+
+            @Override
+            protected void updateItem(Producto producto, boolean empty) {
+
+                super.updateItem(producto, empty);
+
+                if (empty || producto == null) {
+                    setStyle("");
+                } else if (producto.getEstado().equals("En caja")) {
+                    setStyle("-fx-background-color: #FFF3CD;");
+                } else if (producto.getEstado().equals("Pagado")) {
+                    setStyle("-fx-background-color: #D1E7DD;");
+                } else if (producto.getEstado().equals("Retirado")) {
+                    setStyle("-fx-background-color: #DDEBFF;");
+                } else {
+                    setStyle("");
+                }
+            }
+        });
 
         colCodigo.setCellValueFactory(dato ->
                 new SimpleStringProperty(
