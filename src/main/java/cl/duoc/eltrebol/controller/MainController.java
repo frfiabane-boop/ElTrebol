@@ -302,4 +302,43 @@ public class MainController {
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
-}
+    @FXML
+    private void gestionarClientes() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/cl/duoc/eltrebol/cliente-view.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
+            Stage ventana = new Stage();
+
+            ventana.setTitle("Gestion de clientes");
+            ventana.setScene(scene);
+
+            ventana.initOwner(
+                    tablaProductos.getScene().getWindow());
+
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ventana.showAndWait();
+
+            cmbCliente.getSelectionModel().clearSelection();
+
+            cargarClientes();
+            cargarProductos();
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            mostrarError("Error al abrir la gestion de clientes: "
+                    + e.getMessage());
+        }
+    }
+
+
+
+}// fin clase
