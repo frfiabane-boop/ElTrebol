@@ -142,6 +142,43 @@ public class MainController {
         }
     }
 
+    @FXML
+    private void limpiarFiltros() {
+        cmbCliente.getSelectionModel().clearSelection();
+        txtBuscar.clear();
+        cargarProductos();
+    }
+
+    @FXML
+    private void eliminarProducto() {
+
+        Producto producto = tablaProductos.getSelectionModel()
+                .getSelectedItem();
+
+        if (producto == null) {
+            mostrarError("Debe seleccionar un producto");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Eliminar producto");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText(
+                "¿Desea eliminar el producto " + producto.getNombre() + "?");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                == ButtonType.OK) {
+
+            try {
+                productoRepository.eliminar(producto.getCodigo());
+                cargarProductos();
+
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+            }
+        }
+    }
+
     private void mostrarError(String mensaje) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);
