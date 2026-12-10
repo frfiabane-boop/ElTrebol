@@ -15,8 +15,16 @@ public class ProductoRepository {
         productoDAO = new ProductoDAOImpl();
     }
 
-    public List<Producto> obtenerTodos() throws PersistenciaException {
+    public List<Producto> obtenerTodos()
+            throws PersistenciaException {
+
         return productoDAO.obtenerTodos();
+    }
+
+    public List<Producto> obtenerPorCliente(String rutCliente)
+            throws PersistenciaException {
+
+        return productoDAO.obtenerPorCliente(rutCliente);
     }
 
     public void insertar(Producto producto, String rutCliente)

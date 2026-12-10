@@ -309,5 +309,82 @@ public class ProductoDAOImpl implements  ProductoDAO {
             );
         }
     }
+    @Override
+    public List<Producto> obtenerPorCliente(String rutCliente)
+            throws PersistenciaException {
 
+        List<Producto> productos = new ArrayList<>();
+
+        String sql = """
+                SELECT producto.codigo,
+                       producto.nombre,
+                       producto.costo_base,
+                       producto.cantidad,
+                       producto.estado,
+                       producto.tipo_producto,
+                       producto_aseo.tipo,
+                       producto_aseo.formato,
+                       bebida.contenido_neto,
+                       bebida.sabor
+                FROM producto
+                LEFT JOIN producto_aseo
+                    ON producto.codigo = producto_aseo.codigo
+                LEFT JOIN bebida
+                    ON producto.codigo = bebida.codigo
+                WHERE producto.rut_cliente = ?
+                """;
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setString(1, rutCliente);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    Producto producto;
+
+                    if ("ASEO".equals(rs.getString("tipo_producto"))) {
+
+                        producto = new ProductoAseo(
+                                rs.getString("codigo"),
+                                rs.getString("nombre"),
+                                rs.getInt("costo_base"),
+                                rs.getInt("cantidad"),
+                                rs.getString("estado"),
+                                rs.getString("tipo"),
+                                rs.getString("formato")
+                        );
+
+                    } else if ("BEBIDA".equals(rs.getString("tipo_producto"))) {
+
+                        producto = new Bebida(
+                                rs.getString("codigo"),
+                                rs.getString("nombre"),
+                                rs.getInt("costo_base"),
+                                rs.getInt("cantidad"),
+                                rs.getString("estado"),
+                                rs.getInt("contenido_neto"),
+                                rs.getString("sabor")
+                        );
+
+                    } else {
+                        throw new PersistenciaException(
+                                "Tipo de producto desconocido"
+                        );
+                    }
+
+                    productos.add(producto);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException(
+                    "Error al obtener los productos del cliente", e
+            );
+        }
+
+        return productos;
+    }
 }//fin clase
