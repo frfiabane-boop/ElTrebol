@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" spacing="15.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.eltrebol.controller.MainController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.eltrebol.controller.MainController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -23,6 +23,8 @@
             <ComboBox fx:id="cmbCliente" prefWidth="150.0" />
             <Label text="Buscar:" />
             <TextField fx:id="txtBuscar" promptText="Buscar por nombre o código" />
+            <Label text="Tipo de producto:" />
+            <ComboBox fx:id="cmbFiltroTipo" prefWidth="150.0" promptText="Todos" />
          </children>
       </HBox>
       <TableView fx:id="tablaProductos" prefHeight="200.0" prefWidth="200.0">
@@ -41,6 +43,12 @@
             <Button mnemonicParsing="false" onAction="#eliminarProducto" text="Eliminar producto" />
             <Button mnemonicParsing="false" onAction="#gestionarClientes" text="Gestionar clientes" />
             <Button mnemonicParsing="false" onAction="#limpiarFiltros" text="Limpiar filtros" />
+         </children>
+      </HBox>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+         <children>
+            <Label fx:id="lblCantidadProductos" text="Cantidad de productos: 0" />
+            <Label fx:id="lblTotalProductos" text="Total: $0" />
          </children>
       </HBox>
    </children>

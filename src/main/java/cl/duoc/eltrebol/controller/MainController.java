@@ -2,6 +2,8 @@ package cl.duoc.eltrebol.controller;
 
 import cl.duoc.eltrebol.model.Cliente;
 import cl.duoc.eltrebol.model.Producto;
+import cl.duoc.eltrebol.model.ProductoAseo;
+import cl.duoc.eltrebol.model.Bebida;
 import cl.duoc.eltrebol.repository.ClienteRepository;
 import cl.duoc.eltrebol.repository.ProductoRepository;
 import cl.duoc.eltrebol.dao.PersistenciaException;
@@ -27,6 +29,15 @@ public class MainController {
 
     @FXML
     private TextField txtBuscar;
+
+    @FXML
+    private ComboBox<String> cmbFiltroTipo;
+
+    @FXML
+    private Label lblCantidadProductos;
+
+    @FXML
+    private Label lblTotalProductos;
 
     @FXML
     private TableView<Producto> tablaProductos;
@@ -95,10 +106,18 @@ public class MainController {
                     }
                 });
 
+        cmbFiltroTipo.getItems().setAll(
+                "Todos", "Producto de aseo", "Bebida");
+
+        cmbFiltroTipo.setValue("Todos");
+
         cmbCliente.valueProperty().addListener(
                 (obs, anterior, nuevo) -> cargarProductos());
 
         txtBuscar.textProperty().addListener(
+                (obs, anterior, nuevo) -> filtrarProductos());
+
+        cmbFiltroTipo.valueProperty().addListener(
                 (obs, anterior, nuevo) -> filtrarProductos());
 
         cargarClientes();
@@ -143,21 +162,54 @@ public class MainController {
 
             String texto = txtBuscar.getText().toLowerCase();
 
+            String tipo = cmbFiltroTipo.getValue();
+
             productos.clear();
 
             for (Producto producto : lista) {
 
-                if (producto.getNombre().toLowerCase().contains(texto)
-                        || producto.getCodigo().toLowerCase().contains(texto)) {
+                boolean coincideTexto =
+                        producto.getNombre().toLowerCase().contains(texto)
+                                || producto.getCodigo().toLowerCase().contains(texto);
+
+                boolean coincideTipo =
+                        tipo == null
+                                || tipo.equals("Todos")
+                                || (tipo.equals("Producto de aseo")
+                                && producto instanceof ProductoAseo)
+                                || (tipo.equals("Bebida")
+                                && producto instanceof Bebida);
+
+                if (coincideTexto && coincideTipo) {
 
                     productos.add(producto);
                 }
             }
 
+            actualizarIndicadores();
+
         } catch (PersistenciaException e) {
 
             mostrarError(e.getMessage());
         }
+    }
+
+    private void actualizarIndicadores() {
+
+        int cantidad = 0;
+        double total = 0;
+
+        for (Producto producto : productos) {
+
+            cantidad += producto.getCantidad();
+            total += producto.calcularTotal();
+        }
+
+        lblCantidadProductos.setText(
+                "Cantidad de productos: " + cantidad);
+
+        lblTotalProductos.setText(
+                String.format("Total: $%.2f", total));
     }
 
     @FXML
@@ -166,6 +218,8 @@ public class MainController {
         cmbCliente.getSelectionModel().clearSelection();
 
         txtBuscar.clear();
+
+        cmbFiltroTipo.setValue("Todos");
 
         cargarProductos();
     }
@@ -197,10 +251,8 @@ public class MainController {
 
             ventana.setTitle("Registro de producto");
             ventana.setScene(scene);
-
             ventana.initOwner(tablaProductos.getScene().getWindow());
             ventana.initModality(Modality.WINDOW_MODAL);
-
             ventana.showAndWait();
 
             cargarProductos();
@@ -241,10 +293,8 @@ public class MainController {
 
             ventana.setTitle("Actualizar producto");
             ventana.setScene(scene);
-
             ventana.initOwner(tablaProductos.getScene().getWindow());
             ventana.initModality(Modality.WINDOW_MODAL);
-
             ventana.showAndWait();
 
             cargarProductos();
@@ -302,6 +352,7 @@ public class MainController {
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
+
     @FXML
     private void gestionarClientes() {
 
@@ -338,7 +389,5 @@ public class MainController {
                     + e.getMessage());
         }
     }
-
-
 
 }// fin clase
