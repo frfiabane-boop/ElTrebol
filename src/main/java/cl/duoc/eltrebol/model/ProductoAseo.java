@@ -8,8 +8,8 @@ public class ProductoAseo extends Producto implements IVendible{
     public ProductoAseo(String codigo, String nombre, int costoBase, int cantidad, String estado, String tipo, String formato ){
 
         super (codigo, nombre, costoBase, cantidad, estado);
-        this.tipo = (tipo);
-        this.formato = (formato);
+        setTipo(tipo);
+        setFormato(formato);
     }
 
     public String getTipo() {

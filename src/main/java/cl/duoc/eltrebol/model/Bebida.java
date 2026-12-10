@@ -8,8 +8,8 @@ public class Bebida extends Producto implements IVendible {
                   int cantidad, String estado, int contenidoNeto,String sabor){
 
         super(codigo,nombre,costoBase,cantidad,estado);
-        this.contenidoNeto=contenidoNeto;
-        this.sabor=sabor;
+        setContenidoNeto(contenidoNeto);
+        setSabor(sabor);
     }
 
     public int getContenidoNeto() {
