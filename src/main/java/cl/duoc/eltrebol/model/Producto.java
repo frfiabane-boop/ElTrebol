@@ -1,7 +1,14 @@
 package cl.duoc.eltrebol.model;
 
 public abstract class  Producto {
+    public double calcularTotal(boolean incluirIVA) {
 
+        double total = calcularTotal();
+        if (incluirIVA) {
+            total = total * 1.19;
+        }
+        return total;
+    }
     private  String codigo;
     private String nombre;
     private int costoBase;
