@@ -82,6 +82,7 @@ public class MainController {
 
         cmbCliente.setConverter(
                 new javafx.util.StringConverter<Cliente>() {
+
                     @Override
                     public String toString(Cliente cliente) {
                         return cliente == null ? "" :
@@ -107,28 +108,35 @@ public class MainController {
     private void cargarClientes() {
 
         try {
+
             cmbCliente.getItems().setAll(
                     clienteRepository.obtenerTodos());
 
         } catch (PersistenciaException e) {
+
             mostrarError(e.getMessage());
         }
     }
 
     private void cargarProductos() {
+
         filtrarProductos();
     }
 
     private void filtrarProductos() {
 
         try {
+
             Cliente cliente = cmbCliente.getValue();
 
             java.util.List<Producto> lista;
 
             if (cliente == null) {
+
                 lista = productoRepository.obtenerTodos();
+
             } else {
+
                 lista = productoRepository.obtenerPorCliente(
                         cliente.getRut());
             }
@@ -147,6 +155,7 @@ public class MainController {
             }
 
         } catch (PersistenciaException e) {
+
             mostrarError(e.getMessage());
         }
     }
@@ -155,7 +164,9 @@ public class MainController {
     private void limpiarFiltros() {
 
         cmbCliente.getSelectionModel().clearSelection();
+
         txtBuscar.clear();
+
         cargarProductos();
     }
 
@@ -165,6 +176,7 @@ public class MainController {
         Cliente cliente = cmbCliente.getValue();
 
         if (cliente == null) {
+
             mostrarError("Debe seleccionar un cliente");
             return;
         }
@@ -202,12 +214,57 @@ public class MainController {
     }
 
     @FXML
+    private void actualizarProducto() {
+
+        Producto producto = tablaProductos.getSelectionModel()
+                .getSelectedItem();
+
+        if (producto == null) {
+
+            mostrarError("Debe seleccionar un producto");
+            return;
+        }
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/cl/duoc/eltrebol/producto-view.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
+            ProductoController controller = loader.getController();
+
+            controller.setProducto(producto);
+
+            Stage ventana = new Stage();
+
+            ventana.setTitle("Actualizar producto");
+            ventana.setScene(scene);
+
+            ventana.initOwner(tablaProductos.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ventana.showAndWait();
+
+            cargarProductos();
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            mostrarError("Error al abrir el formulario: " + e.getMessage());
+        }
+    }
+
+    @FXML
     private void eliminarProducto() {
 
         Producto producto = tablaProductos.getSelectionModel()
                 .getSelectedItem();
 
         if (producto == null) {
+
             mostrarError("Debe seleccionar un producto");
             return;
         }
@@ -216,6 +273,7 @@ public class MainController {
 
         confirmacion.setTitle("Eliminar producto");
         confirmacion.setHeaderText(null);
+
         confirmacion.setContentText(
                 "¿Desea eliminar el producto " + producto.getNombre() + "?");
 
@@ -223,10 +281,13 @@ public class MainController {
                 == ButtonType.OK) {
 
             try {
+
                 productoRepository.eliminar(producto.getCodigo());
+
                 cargarProductos();
 
             } catch (PersistenciaException e) {
+
                 mostrarError(e.getMessage());
             }
         }

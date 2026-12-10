@@ -37,7 +37,7 @@
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
             <Button mnemonicParsing="false" onAction="#agregarProducto" text="Agregar producto" />
-            <Button mnemonicParsing="false" text="Actualizar producto" />
+            <Button mnemonicParsing="false" onAction="#actualizarProducto" text="Actualizar producto" />
             <Button mnemonicParsing="false" onAction="#eliminarProducto" text="Eliminar producto" />
             <Button mnemonicParsing="false" text="Gestionar clientes" />
             <Button mnemonicParsing="false" onAction="#limpiarFiltros" text="Limpiar filtros" />

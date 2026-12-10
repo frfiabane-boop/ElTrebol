@@ -50,6 +50,8 @@ public class ProductoController {
 
     private Cliente cliente;
 
+    private Producto productoSeleccionado;
+
     @FXML
     public void initialize() {
 
@@ -85,6 +87,63 @@ public class ProductoController {
         this.cliente = cliente;
     }
 
+    public void setProducto(Producto producto) {
+
+        this.productoSeleccionado = producto;
+
+        txtCodigo.setText(producto.getCodigo());
+        txtNombre.setText(producto.getNombre());
+
+        txtCostoBase.setText(
+                String.valueOf(producto.getCostoBase()));
+
+        txtCantidad.setText(
+                String.valueOf(producto.getCantidad()));
+
+        txtCodigo.setDisable(true);
+
+        if (producto instanceof ProductoAseo aseo) {
+
+            cmbTipoProducto.setValue("Producto de aseo");
+            cmbTipoAseo.setValue(aseo.getTipo());
+            cmbFormato.setValue(aseo.getFormato());
+
+        } else if (producto instanceof Bebida bebida) {
+
+            cmbTipoProducto.setValue("Bebida");
+            cmbContenidoNeto.setValue(bebida.getContenidoNeto());
+            cmbSabor.setValue(bebida.getSabor());
+        }
+
+        cmbTipoProducto.setDisable(true);
+
+        cambiarTipoProducto();
+
+        String estado = producto.getEstado();
+
+        if ("En caja".equals(estado)) {
+
+            cmbEstado.getItems().setAll(
+                    "En caja", "Pagado");
+
+            cmbEstado.setDisable(false);
+
+        } else if ("Pagado".equals(estado)) {
+
+            cmbEstado.getItems().setAll(
+                    "Pagado", "Retirado");
+
+            cmbEstado.setDisable(false);
+
+        } else {
+
+            cmbEstado.getItems().setAll("Retirado");
+            cmbEstado.setDisable(true);
+        }
+
+        cmbEstado.setValue(estado);
+    }
+
     private void cambiarTipoProducto() {
 
         String tipo = cmbTipoProducto.getValue();
@@ -104,7 +163,8 @@ public class ProductoController {
 
         try {
 
-            if (cliente == null) {
+            if (productoSeleccionado == null && cliente == null) {
+
                 mostrarError("Debe seleccionar un cliente");
                 return;
             }
@@ -112,6 +172,7 @@ public class ProductoController {
             String tipo = cmbTipoProducto.getValue();
 
             if (tipo == null) {
+
                 mostrarError("Debe seleccionar un tipo de producto");
                 return;
             }
@@ -166,13 +227,30 @@ public class ProductoController {
                         cmbSabor.getValue());
             }
 
-            productoRepository.insertar(
-                    producto, cliente.getRut());
-
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-            alerta.setTitle("Producto registrado");
+
             alerta.setHeaderText(null);
-            alerta.setContentText("Producto guardado correctamente");
+
+            if (productoSeleccionado == null) {
+
+                productoRepository.insertar(
+                        producto, cliente.getRut());
+
+                alerta.setTitle("Producto registrado");
+
+                alerta.setContentText(
+                        "Producto guardado correctamente");
+
+            } else {
+
+                productoRepository.actualizar(producto);
+
+                alerta.setTitle("Producto actualizado");
+
+                alerta.setContentText(
+                        "Producto actualizado correctamente");
+            }
+
             alerta.showAndWait();
 
             cancelar();
@@ -191,12 +269,14 @@ public class ProductoController {
     private void cancelar() {
 
         Stage ventana = (Stage) txtCodigo.getScene().getWindow();
+
         ventana.close();
     }
 
     private void mostrarError(String mensaje) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);
+
         alerta.setTitle("Error");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
