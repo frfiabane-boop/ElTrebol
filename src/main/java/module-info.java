@@ -5,5 +5,6 @@ module cl.duoc.eltrebol {
 
 
     opens cl.duoc.eltrebol to javafx.fxml;
+    opens cl.duoc.eltrebol.controller to javafx.fxml;
     exports cl.duoc.eltrebol;
 }
